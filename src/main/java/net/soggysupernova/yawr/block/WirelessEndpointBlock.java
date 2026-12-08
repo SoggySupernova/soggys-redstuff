@@ -29,6 +29,8 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -108,7 +110,7 @@ public class WirelessEndpointBlock extends BaseEntityBlock {
                     if (level.isClientSide()) {
                         player.sendOverlayMessage(Component.literal("Cleared block connections"));
                     }
-                    level.playSound(player, pos, SoundEvents.LANTERN_HIT, SoundSource.BLOCKS, 1.0F, 0.8F);
+                    level.playSound(player, pos, SoundEvents.LANTERN.hitSound().get(), SoundSource.BLOCKS, 1.0F, 0.8F);
                     return InteractionResult.SUCCESS; // swing arm
 
 
@@ -124,7 +126,7 @@ public class WirelessEndpointBlock extends BaseEntityBlock {
 
 
 
-        level.playSound(player, pos, SoundEvents.LANTERN_HIT, SoundSource.BLOCKS, 1.0F, 1.0F);
+        level.playSound(player, pos, SoundEvents.LANTERN.hitSound().get(), SoundSource.BLOCKS, 1.0F, 1.0F);
 
         counterBlockEntity.incrementClicks();
 

@@ -64,7 +64,7 @@ public class WirelessLinkerItem extends Item {
                 if (context.getLevel().isClientSide()) {
                     context.getPlayer().sendOverlayMessage(Component.literal("Cleared block connections and reset held linker"));
                 }
-                context.getLevel().playSound(context.getPlayer(), context.getClickedPos(), SoundEvents.LANTERN_HIT, SoundSource.BLOCKS, 1.0F, 0.8F);
+                context.getLevel().playSound(context.getPlayer(), context.getClickedPos(), SoundEvents.LANTERN.hitSound().get(), SoundSource.BLOCKS, 1.0F, 0.8F);
                 return InteractionResult.SUCCESS;
 
 

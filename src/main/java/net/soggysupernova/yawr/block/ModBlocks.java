@@ -8,7 +8,6 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.soggysupernova.yawr.YetAnotherWirelessRedstone;
 
@@ -18,7 +17,7 @@ public class ModBlocks {
     public static ResourceKey<Block> getRK(Block block) {
         return BuiltInRegistries.BLOCK.getResourceKey(block).get();
     }
-    public static final Block WIRELESS_ENDPOINT = registerBlock("wireless_endpoint", properties -> new WirelessEndpointBlock(properties.strength(1f).requiresCorrectToolForDrops().sound(SoundType.STONE)));
+    public static final Block WIRELESS_ENDPOINT = registerBlock("wireless_endpoint", properties -> new WirelessEndpointBlock(properties.strength(1f).requiresCorrectToolForDrops().sound(ResourceKey.create(Registries.BLOCK_SOUND_SET, Identifier.fromNamespaceAndPath("minecraft", "stone")))));
 
 
     private static Block registerBlock(String name, Function<BlockBehaviour.Properties, Block> function) {
